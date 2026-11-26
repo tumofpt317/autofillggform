@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quản Lý Hồ Sơ Cá Nhân & Cấu Hình AI - Google Form Auto-Filler</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --primary: #6366f1;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .top-bar h1 {
+      margin: 0;
+      font-size: 22px;
+      color: #c7d2fe;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .top-bar p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 22px;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .section-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+    .section-card h2 {
+      margin: 0 0 14px;
+      font-size: 15.5px;
+      color: #a5b4fc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #1f2937;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+    .form-field { margin-bottom: 12px; }
+    .form-field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+    textarea.code-editor {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 12.5px;
+      background: #0f172a;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+    }
+    .btn {
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: var(--card);
+      border-color: var(--border);
+      color: #e2e8f0;
+    }
+    .btn-secondary:hover { background: #334155; }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #065f46;
+      color: #ecfdf5;
+      border: 1px solid #10b981;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+      display: none;
+      z-index: 9999;
+    }
+    pre.preview-box {
+      background: #090d16;
+      border: 1px solid #1e293b;
+      border-radius: 9px;
+      padding: 12px;
+      font-size: 11.5px;
+      color: #93c5fd;
+      max-height: 360px;
+      overflow: auto;
+      margin: 0;
+    }
+    .hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div>
+        <h1>🤖 Quản Lý Hồ Sơ Cá Nhân (`user_profile`) & AI Engine</h1>
+        <p>Điền thông tin cá nhân một lần — Extension sẽ tự hiểu ngữ nghĩa câu hỏi trên mọi Google Form và điền chính xác.</p>
+      </div>
+      <div class="toolbar">
+        <select id="opt-profile-select" style="width:auto;min-width:190px;font-weight:600;"></select>
+        <button id="btn-new-profile" class="btn btn-secondary">➕ Thêm hồ sơ</button>
+        <button id="btn-sample-profile" class="btn btn-secondary">✨ Điền dữ liệu mẫu</button>
+        <button id="btn-export-json" class="btn btn-secondary">⬇️ Xuất JSON</button>
+        <button id="btn-import-json" class="btn btn-secondary">⬆️ Nhập JSON</button>
+        <input type="file" id="file-import" accept=".json" style="display:none;" />
+        <button id="btn-delete-profile" class="btn btn-danger">🗑️ Xóa</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <!-- CỘT TRÁI: THÔNG TIN HỒ SƠ -->
+      <div>
+        <div class="section-card">
+          <h2>👤 1. Thông tin định danh cơ bản</h2>
+          <div class="grid-3">
+            <div class="form-field">
+              <label>Tên gợi nhớ Hồ sơ</label>
+              <input type="text" id="f-profileName" placeholder="VD: Hồ sơ Sinh viên / Ứng tuyển" />
+            </div>
+            <div class="form-field">
+              <label>Họ và tên đầy đủ</label>
+              <input type="text" id="f-fullName" placeholder="Nguyễn Văn An" />
+            </div>
+            <div class="form-field">
+              <label>Giới tính</label>
+              <input type="text" id="f-gender" placeholder="Nam / Nữ / Khác" />
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="form-field">
+              <label>Ngày tháng năm sinh (DOB)</label>
+              <input type="date" id="f-dob" />
+            </div>
+            <div class="form-field">
+              <label>Độ tuổi (VD: 22)</label>
+              <input type="text" id="f-age" placeholder="22" />
+            </div>
+            <div class="form-field">
+              <label>Nghề nghiệp hiện tại</label>
+              <input type="text" id="f-occupation" placeholder="Học sinh/sinh viên" />
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="form-field">
+              <label>Thu nhập / Chi tiêu hàng tháng</label>
+              <input type="text" id="f-monthlyIncome" placeholder="3.500.000" />
+            </div>
+            <div class="form-field">
+              <label>Số CCCD / CMND</label>
+              <input type="text" id="f-nationalId" placeholder="079200012345" />
+            </div>
+            <div class="form-field">
+              <label>Ngày cấp CCCD</label>
+              <input type="date" id="f-nationalIdIssueDate" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-field">
+              <label>Nơi cấp CCCD</label>
+              <input type="text" id="f-nationalIdIssuePlace" placeholder="Cục Cảnh sát QLHC về TTXH" />
+            </div>
+            <div class="form-field">
+              <label>Quê quán / Nơi sinh</label>
+              <input type="text" id="f-hometown" placeholder="TP. Hồ Chí Minh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h2>📞 2. Liên hệ & Địa chỉ</h2>
+          <div class="grid-2">
+            <div class="form-field">
+              <label>Email</label>
+              <input type="email" id="f-email" placeholder="nguyenvanan@gmail.com" />
+            </div>
+            <div class="form-field">
+              <label>Số điện thoại / Zalo (SĐT)</label>
+              <input type="text" id="f-phone" placeholder="0901234567" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Địa chỉ thường trú (Hộ khẩu)</label>
+            <input type="text" id="f-permanentAddress" placeholder="123 Lê Lợi, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh" />
+          </div>
+          <div class="form-field">
+            <label>Địa chỉ hiện tại / Tạm trú / Liên hệ</label>
+            <input type="text" id="f-currentAddress" placeholder="KTX Khu A, Linh Trung, TP. Thủ Đức, TP. Hồ Chí Minh" />
+          </div>
+          <div class="form-field">
+            <label>Liên kết cá nhân (LinkedIn / GitHub / Facebook / Portfolio)</label>
+            <input type="text" id="f-socialLinks" placeholder="https://github.com/username" />
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h2>🎓 3. Học vấn, Trường lớp & Công việc</h2>
+          <div class="grid-3">
+            <div class="form-field">
+              <label>MSSV / Mã học viên / Mã NV</label>
+              <input type="text" id="f-studentOrEmployeeId" placeholder="20110456" />
+            </div>
+            <div class="form-field">
+              <label>Trình độ học vấn / Hệ đào tạo</label>
+              <input type="text" id="f-educationLevel" placeholder="Đại học" />
+            </div>
+            <div class="form-field">
+              <label>Điểm trung bình (GPA)</label>
+              <input type="text" id="f-gpa" placeholder="3.65" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-field">
+              <label>Trường học / Công ty / Đơn vị</label>
+              <input type="text" id="f-organization" placeholder="Trường Đại học Bách Khoa" />
+            </div>
+            <div class="form-field">
+              <label>Khoa / Viện / Phòng ban</label>
+              <input type="text" id="f-department" placeholder="Khoa Khoa học và Kỹ thuật Máy tính" />
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="form-field">
+              <label>Ngành học / Chuyên ngành / Vị trí</label>
+              <input type="text" id="f-majorOrRole" placeholder="Công nghệ thông tin" />
+            </div>
+            <div class="form-field">
+              <label>Lớp sinh hoạt / Mã lớp</label>
+              <input type="text" id="f-className" placeholder="MT20KHDL" />
+            </div>
+            <div class="form-field">
+              <label>Niên khóa / Khóa tuyển sinh</label>
+              <input type="text" id="f-courseYear" placeholder="2020 - 2024 (K20)" />
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h2>🧩 4. Kỹ năng & Khung thông tin mở rộng (Free-text + JSON)</h2>
+          <div class="grid-2">
+            <div class="form-field">
+              <label>Kỹ năng / Ngôn ngữ lập trình (phân tách bằng dấu phẩy)</label>
+              <input type="text" id="f-skills" placeholder="JavaScript, TypeScript, Python, React, Node.js" />
+            </div>
+            <div class="form-field">
+              <label>Ngoại ngữ</label>
+              <input type="text" id="f-languages" placeholder="Tiếng Việt, Tiếng Anh (IELTS 7.0)" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>Ghi chú mở rộng tự do (Dùng cho các câu hỏi đặc thù hoặc câu hỏi mở)</label>
+            <textarea id="f-customNotes" rows="3" placeholder="VD: Cỡ áo đồng phục: L. Có laptop cá nhân. Có thể tham gia ca sáng (08:30). Mục tiêu nghề nghiệp: Backend Engineer..."></textarea>
+          </div>
+
+          <div class="form-field">
+            <label>Cấu trúc JSON mở rộng tùy chỉnh (`extraData`)</label>
+            <textarea id="f-customJson" class="code-editor" rows="5" placeholder='{"Cỡ áo": "L", "Số tài khoản": "0123456789", "Ngân hàng": "Vietcombank"}'></textarea>
+            <div id="json-status" class="hint">Bạn có thể thêm bất kỳ cặp khóa - giá trị nào thường gặp trong biểu mẫu của bạn.</div>
+          </div>
+
+          <div style="margin-top:16px;display:flex;gap:12px;">
+            <button id="btn-save-all" class="btn btn-primary" style="padding:11px 24px;font-size:14px;">💾 Lưu Toàn Bộ Hồ Sơ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CỘT PHẢI: CẤU HÌNH AI & PREVIEW PAYLOAD -->
+      <div>
+        <div class="section-card">
+          <h2>🧠 Cấu hình AI & Tự động hóa</h2>
+          <div class="form-field">
+            <label>Nhà cung cấp AI (Provider)</label>
+            <select id="s-provider">
+              <option value="gemini">Google Gemini API</option>
+              <option value="openai">OpenAI / Compatible API</option>
+              <option value="groq">Groq Cloud API</option>
+              <option value="offline">Offline Semantic (Không dùng API)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>Gemini API Key</label>
+            <input type="password" id="s-geminiApiKey" placeholder="AIzaSy..." />
+          </div>
+          <div class="form-field">
+            <label>Gemini Model</label>
+            <input type="text" id="s-geminiModel" placeholder="gemini-2.5-flash" />
+          </div>
+
+          <div class="form-field">
+            <label>OpenAI API Key (Tùy chọn)</label>
+            <input type="password" id="s-openaiApiKey" placeholder="sk-..." />
+          </div>
+          <div class="grid-2">
+            <div class="form-field">
+              <label>OpenAI Model</label>
+              <input type="text" id="s-openaiModel" placeholder="gpt-4o-mini" />
+            </div>
+            <div class="form-field">
+              <label>OpenAI Base URL</label>
+              <input type="text" id="s-openaiBaseUrl" placeholder="https://api.openai.com/v1" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>Groq API Key (Tùy chọn)</label>
+            <input type="password" id="s-groqApiKey" placeholder="gsk_..." />
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;margin:12px 0;font-size:13px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:#c7d2fe;font-weight:600;">
+              <input type="checkbox" id="s-randomizePersonaEachFill" />
+              <span>🎲 Đổi người mới mỗi lần điền (Tên, Email, SĐT, Tuổi... không trùng nhau)</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" id="s-fillUnmatchedSurvey" />
+              <span>🎯 Tự chọn thông minh cả các câu khảo sát ngoài hồ sơ</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" id="s-useOfflineFallback" />
+              <span>Tự động dự phòng Offline nếu thiếu API Key / lỗi mạng</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" id="s-showFloatingHud" />
+              <span>Hiển thị bảng điều khiển nổi (HUD) trên Google Form</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" id="s-highlightFields" />
+              <span>Đánh dấu màu các câu đã điền và câu để trống (`null`)</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" id="s-autoNextPage" />
+              <span>Tự động bấm "Tiếp" trên biểu mẫu nhiều trang</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input type="checkbox" id="s-autoSubmit" />
+              <span>Tự động bấm "Gửi" sau khi điền đủ thông tin bắt buộc</span>
+            </label>
+          </div>
+
+          <div style="display:flex;gap:8px;">
+            <button id="btn-save-settings" class="btn btn-primary" style="flex:1;">💾 Lưu Cấu Hình AI</button>
+            <button id="btn-test-conn" class="btn btn-secondary">🔌 Test AI</button>
+          </div>
+          <div id="conn-msg" class="hint" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="section-card">
+          <h2>🔍 Xem trước `user_profile` gửi cho AI</h2>
+          <p class="hint" style="margin-top:0;margin-bottom:8px;">
+            Chỉ các trường có dữ liệu thực tế mới được đóng gói gửi lên AI. Trường không có thông tin sẽ trả về <code>null</code> (không tự bịa đặt).
+          </p>
+          <pre id="json-preview" class="preview-box">{}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Đã lưu thành công!</div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="vi" data-google-form-mock="true">
+<head>
+  <meta charset="UTF-8" />
+  <title>Biểu mẫu Đăng ký Thực tập & Khảo sát Sinh viên (Google Forms Mock)</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 32px 16px 100px;
+      background: #f0ebf8;
+      font-family: Roboto, Arial, sans-serif;
+      color: #202124;
+    }
+    .form-wrapper {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .header-card {
+      background: #fff;
+      border-radius: 8px;
+      border-top: 10px solid #673ab7;
+      padding: 22px 24px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 2px rgba(60,64,67,0.3);
+    }
+    .F9yp7e { font-size: 26px; font-weight: 500; margin: 0 0 8px; }
+    .cBGGJ { font-size: 14px; color: #5f6368; margin: 0; }
+    .Qr7Oae {
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 2px rgba(60,64,67,0.2);
+    }
+    .M7eMe { font-size: 16px; font-weight: 500; display: inline; }
+    .vnumgf { color: #d93025; margin-left: 4px; font-weight: bold; }
+    .gubaDc { font-size: 12.5px; color: #5f6368; margin-top: 4px; margin-bottom: 12px; }
+    .ctrl-wrap { margin-top: 14px; }
+    input.whsOnd, textarea.KHxj8b {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #dadce0;
+      padding: 8px 0;
+      font-size: 14px;
+      outline: none;
+      box-sizing: border-box;
+    }
+    input.whsOnd:focus, textarea.KHxj8b:focus { border-bottom: 2px solid #673ab7; }
+    .choice-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 9px 0;
+      cursor: pointer;
+      user-select: none;
+    }
+    div[role="radio"], div[role="checkbox"] {
+      width: 18px;
+      height: 18px;
+      border: 2px solid #5f6368;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    div[role="radio"] { border-radius: 50%; }
+    div[role="checkbox"] { border-radius: 3px; }
+    div[role="radio"][aria-checked="true"] {
+      border-color: #673ab7;
+      background: radial-gradient(#673ab7 45%, transparent 50%);
+    }
+    div[role="checkbox"][aria-checked="true"] {
+      border-color: #673ab7;
+      background: #673ab7;
+      color: #fff;
+    }
+    div[role="checkbox"][aria-checked="true"]::after {
+      content: "✓";
+      font-size: 12px;
+      font-weight: bold;
+    }
+    /* Custom Google Forms Listbox Mock */
+    div[role="listbox"] {
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      padding: 10px 14px;
+      width: 260px;
+      cursor: pointer;
+      position: relative;
+      background: #fff;
+      font-size: 14px;
+    }
+    .listbox-menu {
+      display: none;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      margin-top: 6px;
+    }
+    div[role="listbox"].open .listbox-menu { display: block; }
+    div[role="option"] {
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    div[role="option"]:hover { background: #f1f3f4; }
+    div[role="option"][aria-selected="true"] { background: #ede7f6; font-weight: 600; }
+    .submit-row {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .gf-submit-btn {
+      background: #673ab7;
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-block;
+    }
+    #submit-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 8px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-wrapper freebirdFormviewerViewFormContentWrapper">
+    <div class="header-card">
+      <h1 class="F9yp7e" role="heading" aria-level="1">Phiếu Đăng Ký Thực Tập & Thông Tin Sinh Viên</h1>
+      <p class="cBGGJ">Trang giả lập cấu trúc DOM thực tế của Google Forms để kiểm thử Extension AI Auto-Filler.</p>
+    </div>
+
+    <!-- 1. Họ và tên -->
+    <div class="Qr7Oae" role="listitem">
+      <div><span class="M7eMe">Họ và tên đầy đủ</span><span class="vnumgf">*</span></div>
+      <div class="ctrl-wrap">
+        <input type="text" class="whsOnd" placeholder="Câu trả lời của bạn" />
+      </div>
+    </div>
+
+    <!-- 2. MSSV -->
+    <div class="Qr7Oae" role="listitem">
+      <div><span class="M7eMe">MSSV</span><span class="vnumgf">*</span></div>
+      <div class="ctrl-wrap">
+        <input type="text" class="whsOnd" placeholder="Câu trả lời của bạn" />
+      </div>
+    </div>
+
+    <!-- 3. Năm sinh (kiểm tra quy tắc chỉ lấy YYYY, không lấy cả ngày tháng) -->
+    <div class="Qr7Oae" role="listitem">
+      <div><span class="M7eMe">Năm sinh</span></div>
+      <div class="gubaDc">Chỉ nhập năm sinh gồm 4 chữ số (VD: 2003)</div>
+      <div class="ctrl-wrap">
+        <input type="text" class="whsOnd" placeholder="Câu trả lời của bạn" />
+      </div>
+    </div>
+
+    <!-- 4. Ngày tháng năm sinh (type=date -> YYYY-MM-DD) -->
+    <div class="Qr7Oae" role="listitem">
+      <div><span class="M7eMe">Ngày sinh (DOB)</span></div>
+      <div class="ctrl-wrap">
+        <input type="date" class="whsOnd" />
+      </div>
+    </div>
+
+    <!-- 5. Giới tính (Radio) -->
+    <div class="Qr7Oae" role="listitem">
+      <div><span class="M7eMe">Giới tính</span><span class="vnumgf">*</span></div>
+      <div class="ctrl-wrap" role="radiogroup">
+        <div class="choice-row"><div role="radio" data-value="Nam" aria-checked="false"></div><span class="aDTYNe">Nam</span></div>
+        <div class="choice-row"><div role="radio" data-value="Nữ" aria-checked="false"></div><span class="aDTYNe">Nữ</span></div>
+        <div class="choice-row"><div role="radio" data-value="Khác" aria-checked="false"></div><span class="aDTYNe">Khác</span></div>
+      </div>
+    </div>
+
+    <!-- 6. Trình độ học vấn (Google Forms Custom Dropdown role="listbox") -->
+    <div class="Qr7Oae" role="listitem">
+      <div><span class="M7eMe">Trình độ học vấn hiện tại</span></div>
+      <div class="ctrl-wrap">
+        <div role="listbox" id="mock-listbox">
+          <div class="selected-label" role="presentation">Chọn</div>
+          <div class="listbox-menu OA0qNb">
+            <div role="option" data-value="" aria-selected="true">Chọn</div>
+            <div role="option" data-value="Trung học phổ thông" aria-selected="false">Trung học phổ thông</div>
+            <div role="option" data-value="Cao đẳng" aria-selected="false">Cao đẳng</div>
+            <div role="option" data-value="Đại học" aria-selected="false">Đại học</div>
+            <div role="option" data-value="Sau đại học" aria-selected="false">Sau đại học</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Kỹ năng lập trình (Checkbox nhiều lựa chọn) -->
+    <div class="Qr7Oae" role="listitem">
+      <div><span class="M7eMe">Ngôn ngữ lập trình / Công nghệ bạn sử dụng</span></div>
+      <div class="ctrl-wrap">
+        <div class="choice-row"><div role="checkbox" data-answer-value="JavaScript" aria-checked="false"></div><span class="aDTYNe">JavaScript</span></div>
+        <div class="choice-row"><div role="checkbox" data-answer-value="Python" aria-checked="false"></div><span class="aDTYNe">Python</span></div>
+        <div class="choice-row"><div role="checkbox" data-answer-value="React" aria-checked="false"></div><span class="aDTYNe">React</span></div>
+        <div class="choice-row"><div role="checkbox" data-answer-value="Rust" aria-checked="false"></div><span class="aDTYNe">Rust</span></div>
+        <div class="choice-row"><div role="checkbox" data-answer-value="PHP" aria-checked="false"></div><span class="aDTYNe">PHP</span></div>
+      </div>
+    </div>
+
+    <!-- 8. Số điện thoại & Email -->
+    <div class="Qr7Oae" role="listitem">
+      <div><span class="M7eMe">SĐT liên hệ</span><span class="vnumgf">*</span></div>
+      <div class="ctrl-wrap"><input type="tel" class="whsOnd" placeholder="Câu trả lời của bạn" /></div>
+    </div>
+
+    <div class="Qr7Oae" role="listitem">
+      <div><span class="M7eMe">Địa chỉ thường trú</span></div>
+      <div class="ctrl-wrap"><textarea class="KHxj8b" rows="2" placeholder="Câu trả lời của bạn"></textarea></div>
+    </div>
+
+    <!-- 9. Câu hỏi KHÔNG có trong user_profile -> Kiểm tra bắt buộc để trống (null) -->
+    <div class="Qr7Oae" role="listitem">
+      <div><span class="M7eMe">Mã số hộ chiếu (Passport Number)</span></div>
+      <div class="gubaDc">Kiểm tra quy tắc số 4: Không có trong hồ sơ phải trả về null, tuyệt đối không bịa đặt.</div>
+      <div class="ctrl-wrap"><input type="text" class="whsOnd" placeholder="Câu trả lời của bạn" /></div>
+    </div>
+
+    <div class="submit-row">
+      <div role="button" jsname="M2UYVd" class="gf-submit-btn" id="mock-submit">Gửi</div>
+    </div>
+    <div id="submit-banner">🎉 Đã ghi nhận phản hồi biểu mẫu thử nghiệm thành công!</div>
+  </div>
+
+  <script>
+    // Mô phỏng hành vi tương tác của Google Forms Wiz cho Radio, Checkbox, Listbox, Submit
+    document.querySelectorAll('.choice-row').forEach(row => {
+      const ctrl = row.querySelector('[role="radio"], [role="checkbox"]');
+      row.addEventListener('click', (e) => {
+        if (ctrl.getAttribute('role') === 'radio') {
+          const group = ctrl.closest('[role="radiogroup"]');
+          group.querySelectorAll('[role="radio"]').forEach(r => r.setAttribute('aria-checked', 'false'));
+          ctrl.setAttribute('aria-checked', 'true');
+        } else {
+          const cur = ctrl.getAttribute('aria-checked') === 'true';
+          ctrl.setAttribute('aria-checked', cur ? 'false' : 'true');
+        }
+      });
+    });
+
+    const lb = document.getElementById('mock-listbox');
+    lb.addEventListener('click', (e) => {
+      const opt = e.target.closest('[role="option"]');
+      if (opt) {
+        lb.querySelectorAll('[role="option"]').forEach(o => o.setAttribute('aria-selected', 'false'));
+        opt.setAttribute('aria-selected', 'true');
+        lb.querySelector('.selected-label').textContent = opt.textContent;
+        lb.classList.remove('open');
+        e.stopPropagation();
+      } else {
+        lb.classList.toggle('open');
+      }
+    });
+
+    document.getElementById('mock-submit').addEventListener('click', () => {
+      document.getElementById('submit-banner').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
